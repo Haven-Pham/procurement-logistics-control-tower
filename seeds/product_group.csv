@@ -1,0 +1,6 @@
+product_group,product_group_name,sort_order
+ARV,Antiretroviral drugs,1
+HRDT,HIV rapid diagnostic tests,2
+ANTM,Antimalarial drugs,3
+ACT,Artemisinin-based combination therapy,4
+MRDT,Malaria rapid diagnostic tests,5

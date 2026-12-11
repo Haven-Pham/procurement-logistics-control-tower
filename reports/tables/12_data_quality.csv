@@ -1,0 +1,22 @@
+field,status,rows
+PO sent date (line),from_rdc,5404
+PO sent date (line),recorded,4592
+PO sent date (line),not_captured,328
+freight (line),reported,6198
+freight (line),on_first_line,2445
+freight (line),included_in_commodity,1442
+freight (line),invoiced_separately,239
+freight (shipment),reported,6198
+freight (shipment),included_in_commodity,593
+freight (shipment),invoiced_separately,239
+line insurance (line),recorded,10037
+line insurance (line),missing,287
+price quote date (line),recorded,7643
+price quote date (line),pre_pq_process,2476
+price quote date (line),not_captured,205
+scheduled dates (shipment),one date,7020
+scheduled dates (shipment),"two dates, later kept",10
+shipment mode (shipment),recorded,6804
+shipment mode (shipment),not recorded,226
+weight (shipment),reported,6372
+weight (shipment),captured_separately,658

@@ -1,0 +1,36 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	discourageImplicitMeasures
+	sourceQueryCulture: en-US
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation PBI_QueryOrder = ["DataFolder", "dim_country", "dim_vendor", "dim_product", "dim_product_group", "dim_shipment_mode", "dim_date", "fct_shipments", "fct_shipment_lines", "dim_route", "Security Region Access", "Air Shift", "Risk Threshold", "On-Time Target", "_Measures"]
+
+annotation __PBI_TimeIntelligenceEnabled = 0
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table dim_country
+ref table dim_vendor
+ref table dim_product
+ref table dim_product_group
+ref table dim_shipment_mode
+ref table dim_date
+ref table fct_shipments
+ref table fct_shipment_lines
+ref table dim_route
+ref table 'Security Region Access'
+ref table 'Air Shift'
+ref table 'Risk Threshold'
+ref table 'On-Time Target'
+ref table _Measures
+ref table 'Time Comparison'
+ref table Breakdown
+
+ref role 'Regional Manager'
+ref role 'Sub-Saharan Africa Only'
+
+ref cultureInfo en-US

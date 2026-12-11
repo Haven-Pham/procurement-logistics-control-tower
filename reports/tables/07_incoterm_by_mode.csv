@@ -1,0 +1,8 @@
+shipment_mode,inco_term,shipments,late_rate
+Air,CIP,250,0.004
+Air,DDP,170,0.2294
+Air,EXW,2205,0.0594
+Air,FCA,376,0.0106
+Ocean,DDP,223,0.2691
+Ocean,EXW,95,0.0
+Truck,DDP,213,0.0376

@@ -1,0 +1,2 @@
+line_items,shipments,orders,countries,direct_vendors,first_delivery,last_delivery,value_usd,on_time_rate,late_value_share,reported_freight_usd,freight_pct_of_value
+10324,7030,6233,43,72,2006-05-02,2015-09-14,1627584457.29,0.8862,0.1587,68817849.41,0.0453

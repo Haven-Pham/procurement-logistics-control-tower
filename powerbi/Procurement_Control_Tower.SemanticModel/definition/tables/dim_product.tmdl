@@ -1,0 +1,109 @@
+table dim_product
+	lineageTag: 5eccb6ac-cf49-53f2-b412-6a55ce079b4d
+
+	column product_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: e5de5c4c-7fc4-5914-9c5e-cc69e9927ce1
+		summarizeBy: none
+		sourceColumn: product_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column Item
+		dataType: string
+		lineageTag: 08234c9a-7d56-5674-83b8-d4f73e1a7242
+		summarizeBy: none
+		sourceColumn: item_description
+
+		annotation SummarizationSetBy = Automatic
+
+	column product_group
+		dataType: string
+		isHidden
+		lineageTag: 03c03942-de47-5b97-a191-68e80db2391a
+		summarizeBy: none
+		sourceColumn: product_group
+
+		annotation SummarizationSetBy = Automatic
+
+	column product_group_name
+		dataType: string
+		isHidden
+		lineageTag: 3e5fe087-e81c-5739-91cf-188f35d0ecb6
+		summarizeBy: none
+		sourceColumn: product_group_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column product_group_sort
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 3f625080-6f75-5ff9-a5cd-0a5a52782ed4
+		summarizeBy: none
+		sourceColumn: product_group_sort
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Sub-classification'
+		dataType: string
+		lineageTag: a4b175cf-546e-55b2-9b6a-61b9ae3a61b8
+		summarizeBy: none
+		sourceColumn: sub_classification
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Molecule or Test'
+		dataType: string
+		lineageTag: fe607fd2-5428-5c94-9b3f-e7eae3d71f00
+		summarizeBy: none
+		sourceColumn: molecule_test_type
+
+		annotation SummarizationSetBy = Automatic
+
+	column Brand
+		dataType: string
+		lineageTag: 37d0d5f6-7bee-55ac-9b5b-115f7db0d3a9
+		summarizeBy: none
+		sourceColumn: brand
+
+		annotation SummarizationSetBy = Automatic
+
+	column dosage
+		dataType: string
+		isHidden
+		lineageTag: fc9a3494-eebe-5057-b8da-b0311e7fe10c
+		summarizeBy: none
+		sourceColumn: dosage
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Dosage Form'
+		dataType: string
+		lineageTag: 23096c41-5fc8-5055-965f-c5e33067b061
+		summarizeBy: none
+		sourceColumn: dosage_form
+
+		annotation SummarizationSetBy = Automatic
+
+	column units_per_pack
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: a587689b-23be-531c-9b5c-1733ef72da94
+		summarizeBy: none
+		sourceColumn: units_per_pack
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_product = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents(DataFolder & "\dim_product.parquet"))
+				in
+				    Source
+
+	annotation PBI_ResultType = Table

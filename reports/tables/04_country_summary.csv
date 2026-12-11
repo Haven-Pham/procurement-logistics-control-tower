@@ -1,0 +1,44 @@
+country,region,shipments,value_usd,rdc_share,late_rate,median_days_late,freight_pct_of_value
+Nigeria,Sub-Saharan Africa,927,350272104.87,0.7228,0.1208,8.0,0.0441
+Zambia,Sub-Saharan Africa,540,246988840.41,0.75,0.1519,9.0,0.027
+Mozambique,Sub-Saharan Africa,404,182024690.72,0.7203,0.1782,13.0,0.019
+Tanzania,Sub-Saharan Africa,434,129459495.65,0.5253,0.1152,12.5,0.0396
+Côte d'Ivoire,Sub-Saharan Africa,760,120884500.89,0.675,0.1079,10.0,0.0517
+South Africa,Sub-Saharan Africa,581,108670145.47,0.0,0.1842,31.0,0.0281
+Zimbabwe,Sub-Saharan Africa,336,104439960.51,0.6964,0.1369,10.0,0.0418
+Uganda,Sub-Saharan Africa,584,96197336.16,0.6695,0.1182,9.0,0.0607
+Rwanda,Sub-Saharan Africa,377,71127583.08,0.4085,0.0796,10.5,0.0909
+Vietnam,East Asia & Pacific,480,56974405.86,0.0021,0.0125,5.0,0.0509
+Haiti,Latin America & Caribbean,448,43502785.9,0.3504,0.067,8.5,0.1034
+Kenya,Sub-Saharan Africa,103,33931560.98,0.2427,0.1359,3.0,0.0462
+Ethiopia,Sub-Saharan Africa,181,19146998.67,0.4862,0.0608,8.0,0.1075
+Cameroon,Sub-Saharan Africa,63,14629170.19,0.1429,0.0635,9.0,0.123
+Ghana,Sub-Saharan Africa,45,6453281.1,0.2889,0.1556,16.0,0.0857
+Eswatini,Sub-Saharan Africa,27,6165993.85,0.4074,0.0741,5.5,0.0325
+Namibia,Sub-Saharan Africa,84,5857023.86,0.2262,0.0119,13.0,0.0787
+Malawi,Sub-Saharan Africa,14,5854456.0,0.0,0.0,,0.0172
+DR Congo,Sub-Saharan Africa,113,5772336.35,0.5487,0.2124,27.0,0.1589
+Guyana,Latin America & Caribbean,165,4251621.47,0.4242,0.0848,10.0,0.1233
+Burundi,Sub-Saharan Africa,61,3351580.36,0.5738,0.2951,7.5,0.1023
+Dominican Republic,Latin America & Caribbean,35,3146476.79,0.3429,0.0571,20.5,0.1019
+South Sudan,Sub-Saharan Africa,72,2133156.73,0.2917,0.125,6.0,0.1872
+Botswana,Sub-Saharan Africa,68,1632899.21,0.0735,0.0294,15.0,0.0847
+Pakistan,South Asia,9,1442540.0,0.4444,0.0,,0.0738
+Benin,Sub-Saharan Africa,8,787725.48,0.5,0.25,19.5,0.0838
+Guatemala,Latin America & Caribbean,8,655249.12,0.25,0.125,10.0,0.0944
+Sierra Leone,Sub-Saharan Africa,4,379550.0,0.25,0.0,,0.1086
+Sudan,Sub-Saharan Africa,44,299338.4,0.0227,0.0,,0.28
+Lesotho,Sub-Saharan Africa,4,253220.0,0.0,0.0,,0.0682
+Angola,Sub-Saharan Africa,7,198400.0,0.4286,0.0,,0.1653
+Libya,Middle East & North Africa,4,164366.01,1.0,0.25,3.0,0.0509
+Togo,Sub-Saharan Africa,3,153781.24,0.6667,0.3333,24.0,0.0819
+Mali,Sub-Saharan Africa,15,146870.0,0.0,0.0,,0.1914
+Liberia,Sub-Saharan Africa,6,102840.0,0.0,0.0,,0.194
+Kyrgyzstan,Europe & Central Asia,2,79000.0,0.0,0.0,,
+Kazakhstan,Europe & Central Asia,2,35000.0,0.0,0.0,,
+Senegal,Sub-Saharan Africa,3,8864.0,0.3333,0.3333,3.0,0.1667
+Afghanistan,South Asia,2,4617.35,0.0,0.0,,0.2341
+Guinea,Sub-Saharan Africa,1,3600.0,0.0,0.0,,0.5012
+Belize,Latin America & Caribbean,1,630.0,1.0,0.0,,3.1105
+Burkina Faso,Sub-Saharan Africa,2,451.25,0.0,0.0,,
+Lebanon,Middle East & North Africa,3,9.36,1.0,0.0,,

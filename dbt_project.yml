@@ -1,0 +1,29 @@
+name: procurement_logistics
+version: "1.0.0"
+config-version: 2
+profile: procurement_logistics
+
+model-paths: ["models"]
+analysis-paths: ["analyses"]
+test-paths: ["tests"]
+seed-paths: ["seeds"]
+macro-paths: ["macros"]
+target-path: "target"
+clean-targets: ["target", "dbt_packages"]
+
+vars:
+  raw_path: "data/raw/scms_delivery_history.csv"
+
+models:
+  procurement_logistics:
+    staging:
+      +materialized: view
+    intermediate:
+      +materialized: view
+    marts:
+      +materialized: table
+
+seeds:
+  procurement_logistics:
+    +column_types:
+      sort_order: integer

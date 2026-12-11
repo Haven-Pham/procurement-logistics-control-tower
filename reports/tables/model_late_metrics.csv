@@ -1,0 +1,3 @@
+model,train_shipments,test_shipments,test_late_rate,auc,average_precision,precision_top10pct,recall_top10pct,precision_top20pct,recall_top20pct
+"LightGBM (all features, regularised)",4681,2349,0.1622,0.7371,0.2931,0.3149,0.1942,0.2957,0.3648
+Lane late rate (country x mode x route),4681,2349,0.1622,0.7254,0.3067,0.3191,0.1969,0.3383,0.4173

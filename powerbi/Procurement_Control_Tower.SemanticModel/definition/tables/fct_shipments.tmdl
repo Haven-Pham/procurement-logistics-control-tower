@@ -1,0 +1,385 @@
+table fct_shipments
+	lineageTag: 8cb537e3-cd36-597a-8122-6bdabf2f73cf
+
+	column shipment_id
+		dataType: string
+		isHidden
+		lineageTag: 4db8a998-1d8e-5d46-81d4-c33d881edb5e
+		summarizeBy: none
+		sourceColumn: shipment_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column shipment_document
+		dataType: string
+		isHidden
+		lineageTag: 393ba65a-40f0-5211-9d21-cf77857bf8ec
+		summarizeBy: none
+		sourceColumn: shipment_document
+
+		annotation SummarizationSetBy = Automatic
+
+	column order_id
+		dataType: string
+		isHidden
+		lineageTag: e540ffaf-794b-5c71-8060-bed29b6cec3c
+		summarizeBy: none
+		sourceColumn: order_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column project_code
+		dataType: string
+		isHidden
+		lineageTag: 4334e605-7cee-561f-9d58-a72af8660e43
+		summarizeBy: none
+		sourceColumn: project_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column country_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: c6dbc419-bd17-502e-a75d-0c24e7501311
+		summarizeBy: none
+		sourceColumn: country_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column vendor_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: aada5985-a985-5d92-bdfc-78c18d3729da
+		summarizeBy: none
+		sourceColumn: vendor_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column mode_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 5dff5136-84ac-5263-8d18-c02d0db3cb51
+		summarizeBy: none
+		sourceColumn: mode_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column Route
+		dataType: string
+		isHidden
+		lineageTag: a094aad2-0423-5f48-a297-255c72a69708
+		summarizeBy: none
+		sourceColumn: fulfill_via
+
+		annotation SummarizationSetBy = Automatic
+
+	column Incoterm
+		dataType: string
+		lineageTag: 6fa3c82e-2cc1-585c-b842-ade9fa858916
+		summarizeBy: none
+		sourceColumn: inco_term
+
+		annotation SummarizationSetBy = Automatic
+
+	column main_product_group
+		dataType: string
+		isHidden
+		lineageTag: b568d0bf-ebcc-5f47-9da5-ea1741b5abd3
+		summarizeBy: none
+		sourceColumn: main_product_group
+
+		annotation SummarizationSetBy = Automatic
+
+	column product_group_count
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 646e8220-8697-5c0e-907a-167203fcbbb0
+		summarizeBy: none
+		sourceColumn: product_group_count
+
+		annotation SummarizationSetBy = Automatic
+
+	column scheduled_date_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 5880ca41-fc7f-5d36-bcce-58f08f4b1a9c
+		summarizeBy: none
+		sourceColumn: scheduled_date_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column delivered_date_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 99c807a5-ef0e-5377-ad62-078e855158cb
+		summarizeBy: none
+		sourceColumn: delivered_date_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column pq_sent_date
+		dataType: dateTime
+		isHidden
+		formatString: Short Date
+		lineageTag: bf6a3167-bc7a-5369-bbbd-792dc05b6ee7
+		summarizeBy: none
+		sourceColumn: pq_sent_date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column po_sent_date
+		dataType: dateTime
+		isHidden
+		formatString: Short Date
+		lineageTag: 03dd80fe-1c05-5b6a-92ee-30be7d8063a3
+		summarizeBy: none
+		sourceColumn: po_sent_date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column scheduled_delivery_date
+		dataType: dateTime
+		isHidden
+		formatString: Short Date
+		lineageTag: 1b989b52-28b5-55cc-9868-b47ef2b95a19
+		summarizeBy: none
+		sourceColumn: scheduled_delivery_date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column delivered_date
+		dataType: dateTime
+		isHidden
+		formatString: Short Date
+		lineageTag: 4d8e97b7-5f6c-5d04-9558-ec2ebbc2b683
+		summarizeBy: none
+		sourceColumn: delivered_date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column delivery_recorded_date
+		dataType: dateTime
+		isHidden
+		formatString: Short Date
+		lineageTag: 1d0cfbe4-67ba-5c8c-bcdd-759d300306fb
+		summarizeBy: none
+		sourceColumn: delivery_recorded_date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column days_late
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 7627e3a6-0cc1-54d0-bb8c-e88011186304
+		summarizeBy: none
+		sourceColumn: days_late
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Is Late'
+		dataType: boolean
+		lineageTag: 90b800af-956e-512d-8ce2-142a53fa8611
+		summarizeBy: none
+		sourceColumn: is_late
+
+		annotation SummarizationSetBy = Automatic
+
+	column po_to_delivery_days
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 5e6d67ef-dffa-531e-a1f2-2721b3eb9bf3
+		summarizeBy: none
+		sourceColumn: po_to_delivery_days
+
+		annotation SummarizationSetBy = Automatic
+
+	column planned_lead_days
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 8c8893bc-0176-5d2a-86f8-1bc9e62d9c8b
+		summarizeBy: none
+		sourceColumn: planned_lead_days
+
+		annotation SummarizationSetBy = Automatic
+
+	column recording_lag_days
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 2e686a9b-502e-50b5-a52d-d9f697b71477
+		summarizeBy: none
+		sourceColumn: recording_lag_days
+
+		annotation SummarizationSetBy = Automatic
+
+	column line_count
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 0901095f-2986-5d62-a4bb-8e865797ee83
+		summarizeBy: none
+		sourceColumn: line_count
+
+		annotation SummarizationSetBy = Automatic
+
+	column shipment_value_usd
+		dataType: double
+		isHidden
+		lineageTag: f0da2f0d-6444-5a5d-9c32-67179bf73f43
+		summarizeBy: none
+		sourceColumn: shipment_value_usd
+
+		annotation SummarizationSetBy = Automatic
+
+	column pack_quantity
+		dataType: double
+		isHidden
+		lineageTag: a875393d-5e01-544a-8065-cc8900e48055
+		summarizeBy: none
+		sourceColumn: pack_quantity
+
+		annotation SummarizationSetBy = Automatic
+
+	column insurance_usd
+		dataType: double
+		isHidden
+		lineageTag: 032e66ec-1904-5f28-89e9-a63ad2ade302
+		summarizeBy: none
+		sourceColumn: insurance_usd
+
+		annotation SummarizationSetBy = Automatic
+
+	column weight_kg
+		dataType: double
+		isHidden
+		lineageTag: 4d4ef6cb-524b-52ca-bc7f-c37d96687b9e
+		summarizeBy: none
+		sourceColumn: weight_kg
+
+		annotation SummarizationSetBy = Automatic
+
+	column weight_status
+		dataType: string
+		isHidden
+		lineageTag: 48cc1037-2fa3-5d06-b9ba-d09df567fdb1
+		summarizeBy: none
+		sourceColumn: weight_status
+
+		annotation SummarizationSetBy = Automatic
+
+	column freight_usd
+		dataType: double
+		isHidden
+		lineageTag: 7cd62ce9-ba64-5419-847d-b4e001f7cce5
+		summarizeBy: none
+		sourceColumn: freight_usd
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Freight Status'
+		dataType: string
+		lineageTag: 5a45938e-360f-534f-a96e-60366260e761
+		summarizeBy: none
+		sourceColumn: freight_status
+
+		annotation SummarizationSetBy = Automatic
+
+	column freight_pct_of_value
+		dataType: double
+		isHidden
+		lineageTag: d921d891-45eb-5297-b2e1-606e4218d863
+		summarizeBy: none
+		sourceColumn: freight_pct_of_value
+
+		annotation SummarizationSetBy = Automatic
+
+	column freight_usd_per_kg
+		dataType: double
+		isHidden
+		lineageTag: c7f9b41f-c1f0-51de-83b5-3e3f5766cc64
+		summarizeBy: none
+		sourceColumn: freight_usd_per_kg
+
+		annotation SummarizationSetBy = Automatic
+
+	column late_risk
+		dataType: double
+		isHidden
+		lineageTag: aac3ea96-fd51-5120-9644-8c4511919443
+		summarizeBy: none
+		sourceColumn: late_risk
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Risk Decile'
+		dataType: double
+		formatString: 0
+		lineageTag: 5339c1d0-8dae-57b9-ac36-05d1ab046a97
+		summarizeBy: none
+		sourceColumn: risk_decile
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Model Period'
+		dataType: string
+		lineageTag: 7afeadd9-6c16-5340-9c17-f5ee3180d0f9
+		summarizeBy: none
+		sourceColumn: model_period
+
+		annotation SummarizationSetBy = Automatic
+
+	column shift_saving_usd
+		dataType: double
+		isHidden
+		lineageTag: 47b37ff3-b5d3-5959-a002-a2805b3e894f
+		summarizeBy: none
+		sourceColumn: shift_saving_usd
+
+		annotation SummarizationSetBy = Automatic
+
+	column shift_extra_late_probability
+		dataType: double
+		isHidden
+		lineageTag: b8375e6c-b014-502a-95d0-92e27355f128
+		summarizeBy: none
+		sourceColumn: shift_extra_late_probability
+
+		annotation SummarizationSetBy = Automatic
+
+	column shift_saving_rank_pct
+		dataType: double
+		isHidden
+		lineageTag: 38fbe244-831f-5123-9cf8-d73555fdcdad
+		summarizeBy: none
+		sourceColumn: shift_saving_rank_pct
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fct_shipments = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents(DataFolder & "\fct_shipments.parquet"))
+				in
+				    Source
+
+	annotation PBI_ResultType = Table

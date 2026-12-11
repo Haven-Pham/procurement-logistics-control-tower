@@ -1,0 +1,195 @@
+table fct_shipment_lines
+	lineageTag: f118032b-9a9c-52b2-83d8-a919c623102c
+
+	column line_id
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 7ae47b7d-36df-54c9-9fb0-df6da0a6003f
+		summarizeBy: none
+		sourceColumn: line_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column shipment_id
+		dataType: string
+		isHidden
+		lineageTag: e87bb007-50c5-5ded-9225-9dfb09dcd5d3
+		summarizeBy: none
+		sourceColumn: shipment_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column order_id
+		dataType: string
+		isHidden
+		lineageTag: a7396c26-0672-5c36-b8b4-2a64974f2787
+		summarizeBy: none
+		sourceColumn: order_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column product_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 4ae2b99e-e148-5382-82b5-eaf790f87dab
+		summarizeBy: none
+		sourceColumn: product_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column vendor_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 428ddcee-40b9-5e90-8e6d-b807f7d06dff
+		summarizeBy: none
+		sourceColumn: vendor_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column country_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 80534c93-a6f4-587f-99b9-7b051272b7b7
+		summarizeBy: none
+		sourceColumn: country_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column mode_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: ca7017d8-934b-540f-a49b-a97a16d5f42b
+		summarizeBy: none
+		sourceColumn: mode_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column fulfill_via
+		dataType: string
+		isHidden
+		lineageTag: 02ef2bfb-f08b-5f23-8d16-2eeb9fab816b
+		summarizeBy: none
+		sourceColumn: fulfill_via
+
+		annotation SummarizationSetBy = Automatic
+
+	column delivered_date_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 79f168c2-cdef-5dd9-95af-cdc0df960028
+		summarizeBy: none
+		sourceColumn: delivered_date_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column delivered_date
+		dataType: dateTime
+		isHidden
+		formatString: Short Date
+		lineageTag: acd02da4-b3bf-5c5f-bd00-d8e92b4c4087
+		summarizeBy: none
+		sourceColumn: delivered_date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column manufacturing_site
+		dataType: string
+		isHidden
+		lineageTag: 2a09e5d3-fdfa-5f6a-9ebf-9280ca86be96
+		summarizeBy: none
+		sourceColumn: manufacturing_site
+
+		annotation SummarizationSetBy = Automatic
+
+	column pack_quantity
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 1ffb9ea1-0de1-5509-94f5-a0bc36a7229c
+		summarizeBy: none
+		sourceColumn: pack_quantity
+
+		annotation SummarizationSetBy = Automatic
+
+	column units_per_pack
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 6e48b221-6485-580d-aab9-d1e33826d993
+		summarizeBy: none
+		sourceColumn: units_per_pack
+
+		annotation SummarizationSetBy = Automatic
+
+	column unit_quantity
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 5b42ef5b-da64-5a28-8f99-3026fcb6d8f7
+		summarizeBy: none
+		sourceColumn: unit_quantity
+
+		annotation SummarizationSetBy = Automatic
+
+	column line_value_usd
+		dataType: double
+		isHidden
+		lineageTag: 62f7d570-7304-54cf-916e-3175d32df56a
+		summarizeBy: none
+		sourceColumn: line_value_usd
+
+		annotation SummarizationSetBy = Automatic
+
+	column pack_price_usd
+		dataType: double
+		isHidden
+		lineageTag: acd3b27a-9205-5962-aeac-e9fc427c7d1e
+		summarizeBy: none
+		sourceColumn: pack_price_usd
+
+		annotation SummarizationSetBy = Automatic
+
+	column unit_price_usd
+		dataType: double
+		isHidden
+		lineageTag: fb4d64f6-b6c3-584e-8d7d-4103302527d8
+		summarizeBy: none
+		sourceColumn: unit_price_usd
+
+		annotation SummarizationSetBy = Automatic
+
+	column insurance_usd
+		dataType: double
+		isHidden
+		lineageTag: 2cc1bd7e-6cf5-55d9-a560-97d4bed412e1
+		summarizeBy: none
+		sourceColumn: insurance_usd
+
+		annotation SummarizationSetBy = Automatic
+
+	column allocated_freight_usd
+		dataType: double
+		isHidden
+		lineageTag: 51d99807-ce99-536a-b8b2-e8acdc53fb76
+		summarizeBy: none
+		sourceColumn: allocated_freight_usd
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fct_shipment_lines = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents(DataFolder & "\fct_shipment_lines.parquet"))
+				in
+				    Source
+
+	annotation PBI_ResultType = Table

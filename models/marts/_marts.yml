@@ -1,0 +1,89 @@
+version: 2
+
+models:
+  - name: fct_shipments
+    description: One row per shipment (ASN or DN) with delivery performance, lead times, weight and freight.
+    columns:
+      - name: shipment_id
+        tests: [unique, not_null]
+      - name: country_key
+        tests:
+          - not_null
+          - relationships: {arguments: {to: ref('dim_country'), field: country_key}}
+      - name: vendor_key
+        tests:
+          - not_null
+          - relationships: {arguments: {to: ref('dim_vendor'), field: vendor_key}}
+      - name: mode_key
+        tests:
+          - not_null
+          - relationships: {arguments: {to: ref('dim_shipment_mode'), field: mode_key}}
+      - name: scheduled_date_key
+        tests:
+          - relationships: {arguments: {to: ref('dim_date'), field: date_key}}
+      - name: delivered_date_key
+        tests:
+          - not_null
+          - relationships: {arguments: {to: ref('dim_date'), field: date_key}}
+      - name: days_late
+        description: Delivered date minus scheduled date in days; negative means early.
+        tests: [not_null]
+      - name: freight_usd_per_kg
+        description: Only where both freight and weight are reported for the shipment.
+
+  - name: fct_shipment_lines
+    description: One row per line item, with shipment freight allocated by value share.
+    columns:
+      - name: line_id
+        tests: [unique, not_null]
+      - name: shipment_id
+        tests:
+          - not_null
+          - relationships: {arguments: {to: ref('fct_shipments'), field: shipment_id}}
+      - name: product_key
+        tests:
+          - not_null
+          - relationships: {arguments: {to: ref('dim_product'), field: product_key}}
+      - name: vendor_key
+        tests: [not_null]
+      - name: country_key
+        tests: [not_null]
+      - name: mode_key
+        tests: [not_null]
+      - name: delivered_date_key
+        tests:
+          - relationships: {arguments: {to: ref('dim_date'), field: date_key}}
+
+  - name: dim_vendor
+    columns:
+      - name: vendor_key
+        tests: [unique, not_null]
+      - name: vendor_name
+        tests: [unique, not_null]
+
+  - name: dim_product
+    columns:
+      - name: product_key
+        tests: [unique, not_null]
+
+  - name: dim_country
+    columns:
+      - name: country_key
+        tests: [unique, not_null]
+      - name: iso3
+        tests: [unique, not_null]
+
+  - name: dim_product_group
+    columns:
+      - name: product_group
+        tests: [unique, not_null]
+
+  - name: dim_shipment_mode
+    columns:
+      - name: mode_key
+        tests: [unique, not_null]
+
+  - name: dim_date
+    columns:
+      - name: date_key
+        tests: [unique, not_null]

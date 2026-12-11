@@ -1,0 +1,110 @@
+table dim_date
+	lineageTag: 1fb738d5-6e31-5f65-8f7d-3904a6cc9383
+	dataCategory: Time
+
+	column date_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 4ee757a2-50cd-561d-a6d5-3dbfb562145b
+		summarizeBy: none
+		sourceColumn: date_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column Date
+		dataType: dateTime
+		isKey
+		formatString: Short Date
+		lineageTag: 9412bc56-0b3d-5055-b50c-eab957b21b30
+		summarizeBy: none
+		sourceColumn: date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Year
+		dataType: int64
+		formatString: 0
+		lineageTag: 06920c2f-374e-552e-9944-a0370a36a622
+		summarizeBy: none
+		sourceColumn: year
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'quarter (source)'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 1cdad526-6cf4-5769-b34f-fd10a2f256f1
+		summarizeBy: none
+		sourceColumn: quarter
+
+		annotation SummarizationSetBy = Automatic
+
+	column Quarter
+		dataType: string
+		lineageTag: 84c0d592-fe84-5ad6-86ac-601a7154c33d
+		summarizeBy: none
+		sourceColumn: quarter_label
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'month (source)'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 536261f4-069a-5e2f-887f-3c6cb66e7c8f
+		summarizeBy: none
+		sourceColumn: month
+
+		annotation SummarizationSetBy = Automatic
+
+	column Month
+		dataType: string
+		lineageTag: 7341c722-f4bb-5029-8164-e4d5af6cf7e5
+		summarizeBy: none
+		sourceColumn: month_short
+		sortByColumn: 'month (source)'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Year-Month'
+		dataType: string
+		lineageTag: 8b8130d6-a41f-5bc6-9b08-1fdb55f4eb0e
+		summarizeBy: none
+		sourceColumn: year_month
+		sortByColumn: year_month_sort
+
+		annotation SummarizationSetBy = Automatic
+
+	column year_month_sort
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 83af9ca1-62d3-5652-a089-fbec97b33da9
+		summarizeBy: none
+		sourceColumn: year_month_sort
+
+		annotation SummarizationSetBy = Automatic
+
+	column iso_weekday
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 9dbcf905-145b-5fe9-8b08-2026cbeabb0b
+		summarizeBy: none
+		sourceColumn: iso_weekday
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_date = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents(DataFolder & "\dim_date.parquet"))
+				in
+				    Source
+
+	annotation PBI_ResultType = Table

@@ -1,0 +1,22 @@
+/// What-if parameter: on-time delivery target.
+table 'On-Time Target'
+	lineageTag: 98822a53-1802-5c29-822f-92433444b8b9
+
+	column 'On-Time Target'
+		dataType: double
+		formatString: 0%
+		lineageTag: 1dc3368b-c261-5c74-82aa-99c2b49302f7
+		summarizeBy: none
+		sourceColumn: On-Time Target
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'On-Time Target' = m
+		mode: import
+		source =
+				let
+				    Source = #table(type table [#"On-Time Target" = number], List.Transform(List.Transform({80..99}, each _ / 100), each {_}))
+				in
+				    Source
+
+	annotation PBI_ResultType = Table

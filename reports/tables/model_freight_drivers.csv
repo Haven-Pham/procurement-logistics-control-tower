@@ -1,0 +1,11 @@
+feature,mean_abs_shap,share
+log_weight,0.7378,0.5102
+country,0.181,0.1251
+log_value,0.1437,0.0994
+vendor_group,0.1286,0.0889
+inco_term,0.124,0.0858
+shipment_mode,0.0813,0.0563
+scheduled_month,0.0217,0.015
+line_count,0.0113,0.0078
+fulfill_via,0.0084,0.0058
+main_product_group,0.0082,0.0057

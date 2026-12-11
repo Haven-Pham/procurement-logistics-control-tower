@@ -1,0 +1,6 @@
+shipment_mode,mode_group,shipments,weight_kg,freight_usd,usd_per_kg_weighted,usd_per_kg_median,usd_per_kg_p25,usd_per_kg_p75,freight_pct_of_value,late_rate
+Air,Air,4096,8163017.0,42963232.06,5.2632,10.024,5.3873,17.8815,0.073,0.0896
+Air Charter,Air,423,3251372.0,8884755.73,2.7326,4.3178,2.0632,14.7528,0.0386,0.1206
+Truck,Surface,1162,7442279.0,11851340.93,1.5924,2.5033,1.0757,5.671,0.0219,0.2401
+Ocean,Surface,282,1939423.0,3590728.79,1.8514,1.681,1.1375,2.874,0.0312,0.1454
+Not recorded,Not recorded,211,387101.0,1396700.41,3.6081,4.6549,3.543,7.7007,0.0352,0.0095

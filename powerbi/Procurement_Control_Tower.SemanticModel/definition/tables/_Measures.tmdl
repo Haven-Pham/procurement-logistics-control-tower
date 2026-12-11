@@ -1,0 +1,294 @@
+/// All report measures, grouped by display folder.
+table _Measures
+	lineageTag: 84764f0c-96cd-5dc1-aaa3-2a385fd8f640
+
+	/// Commodity value of the shipments in context.
+	measure Spend = SUM ( fct_shipments[shipment_value_usd] )
+		formatString: \$#,0
+		displayFolder: 1. Spend
+		lineageTag: ddb90908-3c63-5921-a6bf-1ecfa086e3b5
+
+	measure Shipments = COUNTROWS ( fct_shipments )
+		formatString: #,0
+		displayFolder: 1. Spend
+		lineageTag: 9bda1a3b-f2f6-5789-83fc-1718d9ec5555
+
+	measure 'Line Items' = COUNTROWS ( fct_shipment_lines )
+		formatString: #,0
+		displayFolder: 1. Spend
+		lineageTag: e352e281-6702-596a-afc3-ad639dcd4b8d
+
+	/// Line-item value; use with product attributes.
+	measure 'Product Spend' = SUM ( fct_shipment_lines[line_value_usd] )
+		formatString: \$#,0
+		displayFolder: 1. Spend
+		lineageTag: eb3f36ec-ffef-5da8-9d17-64e7231bdf84
+
+	/// Spend with vendors that ship directly; RDC shipments do not name the manufacturer.
+	measure 'Direct-Drop Spend' = CALCULATE ( [Spend], KEEPFILTERS ( dim_vendor[Is RDC] = FALSE () ) )
+		formatString: \$#,0
+		displayFolder: 1. Spend
+		lineageTag: 170e4be3-3f60-5a7f-a3d9-b01961d290bc
+
+	measure 'RDC Share of Spend' = DIVIDE ( CALCULATE ( [Spend], KEEPFILTERS ( dim_vendor[Is RDC] = TRUE () ) ), [Spend] )
+		formatString: 0.0%
+		displayFolder: 1. Spend
+		lineageTag: 4d56e20b-ff79-55c9-9493-e7c2c052e5b7
+
+	measure 'Spend Share' = DIVIDE ( [Spend], CALCULATE ( [Spend], ALLSELECTED () ) )
+		formatString: 0.0%
+		displayFolder: 1. Spend
+		lineageTag: 14e6073c-27c4-5a59-b11e-b9d1a9e2770d
+
+	/// Herfindahl-Hirschman index of direct-drop spend by vendor; below 1,500 is unconcentrated.
+	measure 'Vendor HHI' =
+			VAR VendorSpend =
+			    ADDCOLUMNS (
+			        CALCULATETABLE ( VALUES ( dim_vendor[vendor_key] ), KEEPFILTERS ( dim_vendor[Is RDC] = FALSE () ) ),
+			        "@spend", [Spend]
+			    )
+			VAR Total = SUMX ( VendorSpend, [@spend] )
+			RETURN
+			    IF ( Total > 0, SUMX ( VendorSpend, POWER ( DIVIDE ( [@spend], Total ) * 100, 2 ) ) )
+		formatString: #,0
+		displayFolder: 1. Spend
+		lineageTag: 86bf3d5c-84a8-578b-8b85-60da533f8af8
+
+	measure 'Top 3 Vendor Share' =
+			VAR VendorSpend =
+			    ADDCOLUMNS (
+			        CALCULATETABLE ( VALUES ( dim_vendor[vendor_key] ), KEEPFILTERS ( dim_vendor[Is RDC] = FALSE () ) ),
+			        "@spend", [Spend]
+			    )
+			RETURN
+			    DIVIDE ( SUMX ( TOPN ( 3, VendorSpend, [@spend], DESC ), [@spend] ), SUMX ( VendorSpend, [@spend] ) )
+		formatString: 0.0%
+		displayFolder: 1. Spend
+		lineageTag: 99e53ca9-d6a9-5e69-a94b-4ee7a5de16d1
+
+	/// Share of direct-drop spend held by this vendor and every larger one.
+	measure 'Pareto Cumulative Share' =
+			VAR CurrentSpend = [Direct-Drop Spend]
+			VAR VendorSpend = ADDCOLUMNS ( ALLSELECTED ( dim_vendor[Vendor] ), "@spend", [Direct-Drop Spend] )
+			VAR Total = SUMX ( VendorSpend, [@spend] )
+			RETURN
+			    IF (
+			        NOT ISBLANK ( CurrentSpend ),
+			        DIVIDE ( SUMX ( FILTER ( VendorSpend, [@spend] >= CurrentSpend ), [@spend] ), Total )
+			    )
+		formatString: 0%
+		displayFolder: 1. Spend
+		lineageTag: 76bd56b6-dfcd-5742-9485-c30acf438533
+
+	/// Delivered after the scheduled delivery date.
+	measure 'Late Shipments' = CALCULATE ( [Shipments], KEEPFILTERS ( fct_shipments[Is Late] = TRUE () ) )
+		formatString: #,0
+		displayFolder: 2. Delivery
+		lineageTag: 6df61c74-dea1-5416-a001-870031d14a46
+
+	measure 'Late Rate' = DIVIDE ( [Late Shipments], [Shipments] )
+		formatString: 0.0%
+		displayFolder: 2. Delivery
+		lineageTag: 9a375102-dddf-531e-8387-1092829cfe72
+
+	/// Delivered on or before the scheduled date.
+	measure 'On-Time Rate' = IF ( [Shipments] > 0, 1 - [Late Rate] )
+		formatString: 0.0%
+		displayFolder: 2. Delivery
+		lineageTag: ee6db742-bb62-529c-a6a8-9b2db68ca38e
+
+	/// Share of shipment value that arrived late.
+	measure 'Late Value Share' = DIVIDE ( CALCULATE ( [Spend], KEEPFILTERS ( fct_shipments[Is Late] = TRUE () ) ), [Spend] )
+		formatString: 0.0%
+		displayFolder: 2. Delivery
+		lineageTag: b351200d-f2e5-5d77-89f4-8def360d3fb4
+
+	/// Median delay of the late shipments.
+	measure 'Median Days Late' = CALCULATE ( MEDIAN ( fct_shipments[days_late] ), KEEPFILTERS ( fct_shipments[Is Late] = TRUE () ) )
+		formatString: 0
+		displayFolder: 2. Delivery
+		lineageTag: 232e10c2-db9c-5cdd-82b8-d42c973a707d
+
+	/// Direct-drop shipments only: RDC shipments have no PO date.
+	measure 'Median PO-to-Delivery Days' = MEDIAN ( fct_shipments[po_to_delivery_days] )
+		formatString: 0
+		displayFolder: 2. Delivery
+		lineageTag: 83236d34-62d0-59e3-a8b4-f7321fc40d8f
+
+	measure 'DDP Share' = DIVIDE ( CALCULATE ( [Shipments], KEEPFILTERS ( fct_shipments[Incoterm] = "DDP" ) ), [Shipments] )
+		formatString: 0.0%
+		displayFolder: 2. Delivery
+		lineageTag: e7f699a9-2291-530d-9eba-c2bce2bfd388
+
+	measure 'RDC Share of Shipments' = DIVIDE ( CALCULATE ( [Shipments], KEEPFILTERS ( dim_route[Route] = "From RDC" ) ), [Shipments] )
+		formatString: 0.0%
+		displayFolder: 2. Delivery
+		lineageTag: e7149edf-ec14-59e0-8384-b1a54636d73c
+
+	measure 'On-Time Target' = SELECTEDVALUE ( 'On-Time Target'[On-Time Target], 0.9 )
+		formatString: 0%
+		displayFolder: 2. Delivery
+		lineageTag: 394f2d55-74a7-5ee8-a1fb-72537eb512bd
+
+	measure 'On-Time Gap to Target' = IF ( [Shipments] > 0, [On-Time Rate] - [On-Time Target] )
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: 2. Delivery
+		lineageTag: 42dfb227-f3f0-597a-9213-bed24bfaa682
+
+	measure 'Late Rate Color' = SWITCH ( TRUE (), [Late Rate] >= 0.2, "#B91C1C", [Late Rate] >= 0.1, "#D97706", "#0F766E" )
+		displayFolder: 2. Delivery
+		lineageTag: db2f022d-793d-53bd-a466-d92395ea6e6b
+
+	/// Freight invoiced as an amount; excludes freight included in the price or invoiced separately.
+	measure 'Reported Freight' = CALCULATE ( SUM ( fct_shipments[freight_usd] ), KEEPFILTERS ( fct_shipments[Freight Status] = "reported" ) )
+		formatString: \$#,0
+		displayFolder: 3. Freight
+		lineageTag: 3513971c-e299-5aa2-9ec8-c8d60275be61
+
+	measure 'Freight % of Value' =
+			DIVIDE (
+			    [Reported Freight],
+			    CALCULATE ( [Spend], KEEPFILTERS ( fct_shipments[Freight Status] = "reported" ) )
+			)
+		formatString: 0.0%
+		displayFolder: 3. Freight
+		lineageTag: f471cca6-1837-5725-8992-83d61c8546e6
+
+	/// Weighted freight rate on shipments with both freight and weight reported.
+	measure 'Freight per kg' =
+			DIVIDE (
+			    CALCULATE ( SUM ( fct_shipments[freight_usd] ), KEEPFILTERS ( NOT ISBLANK ( fct_shipments[freight_usd_per_kg] ) ) ),
+			    CALCULATE ( SUM ( fct_shipments[weight_kg] ), KEEPFILTERS ( NOT ISBLANK ( fct_shipments[freight_usd_per_kg] ) ) )
+			)
+		formatString: \$#,0.00
+		displayFolder: 3. Freight
+		lineageTag: da247f20-6206-5b80-bca6-2d20b918b8d5
+
+	measure 'Shipped Weight (t)' = DIVIDE ( SUM ( fct_shipments[weight_kg] ), 1000 )
+		formatString: #,0
+		displayFolder: 3. Freight
+		lineageTag: ecc44a9e-90b8-53c8-81c1-c014947fb470
+
+	/// Share of candidate air shipments moved to surface, largest saving first.
+	measure 'Air Shift Share' = SELECTEDVALUE ( 'Air Shift'[Air Shift Share], 0.25 )
+		formatString: 0%
+		displayFolder: 4. Mode-shift scenario
+		lineageTag: ff379279-fe73-5821-9797-023dbdf3d144
+
+	measure 'Scenario Shipments Moved' =
+			VAR Share = [Air Shift Share]
+			RETURN
+			    0 + CALCULATE ( [Shipments], KEEPFILTERS ( NOT ISBLANK ( fct_shipments[shift_saving_rank_pct] ) && fct_shipments[shift_saving_rank_pct] <= Share ) )
+		formatString: #,0
+		displayFolder: 4. Mode-shift scenario
+		lineageTag: 5902d59f-6854-5f0c-aa65-ed7642e8a48e
+
+	/// Model-priced freight saving over 2006-2015 if the shipments moved went by surface.
+	measure 'Scenario Freight Saving' =
+			VAR Share = [Air Shift Share]
+			RETURN
+			    0 + CALCULATE ( SUM ( fct_shipments[shift_saving_usd] ), KEEPFILTERS ( NOT ISBLANK ( fct_shipments[shift_saving_rank_pct] ) && fct_shipments[shift_saving_rank_pct] <= Share ) )
+		formatString: \$#,0
+		displayFolder: 4. Mode-shift scenario
+		lineageTag: 0df62a6c-9c0f-52de-ab22-062088537e91
+
+	measure 'Scenario Saving per Year' = DIVIDE ( [Scenario Freight Saving], CALCULATE ( DISTINCTCOUNT ( dim_date[Year] ), fct_shipments ) )
+		formatString: \$#,0
+		displayFolder: 4. Mode-shift scenario
+		lineageTag: 69e30518-b5d0-53ea-b880-f16fa5c2480b
+
+	/// Expected extra late shipments, from each lane's surface vs air late rate.
+	measure 'Scenario Extra Late Shipments' =
+			VAR Share = [Air Shift Share]
+			RETURN
+			    0 + CALCULATE (
+			        SUM ( fct_shipments[shift_extra_late_probability] ),
+			        KEEPFILTERS ( NOT ISBLANK ( fct_shipments[shift_saving_rank_pct] ) && fct_shipments[shift_saving_rank_pct] <= Share )
+			    )
+		formatString: #,0
+		displayFolder: 4. Mode-shift scenario
+		lineageTag: be12a7dd-9d21-57e6-b811-505b403ca411
+
+	measure 'Scenario Saving % of Air Freight' =
+			DIVIDE (
+			    [Scenario Freight Saving],
+			    CALCULATE ( [Reported Freight], KEEPFILTERS ( NOT ISBLANK ( fct_shipments[shift_saving_usd] ) ) )
+			)
+		formatString: 0.0%
+		displayFolder: 4. Mode-shift scenario
+		lineageTag: 977b1b74-b509-5ecb-8fec-9414037bc047
+
+	/// Shipments scheduled 2013-2015, which the model did not see in training.
+	measure 'Test Shipments' = CALCULATE ( [Shipments], KEEPFILTERS ( fct_shipments[Model Period] = "test (2013-2015)" ) )
+		formatString: #,0
+		displayFolder: 5. Late-delivery risk
+		lineageTag: 47d86801-8776-5484-8b80-a3559f40fdc9
+
+	measure 'Test Late Rate' = CALCULATE ( [Late Rate], KEEPFILTERS ( fct_shipments[Model Period] = "test (2013-2015)" ) )
+		formatString: 0.0%
+		displayFolder: 5. Late-delivery risk
+		lineageTag: b931fc65-6988-5513-a1e1-27750cf7053d
+
+	/// Mean predicted probability of a late delivery.
+	measure 'Average Late Risk' = CALCULATE ( AVERAGE ( fct_shipments[late_risk] ), KEEPFILTERS ( fct_shipments[Model Period] = "test (2013-2015)" ) )
+		formatString: 0.0%
+		displayFolder: 5. Late-delivery risk
+		lineageTag: 1b8ba2ac-0e32-5e19-a0d3-8dd3f71e47ac
+
+	measure 'Risk Threshold' = SELECTEDVALUE ( 'Risk Threshold'[Risk Threshold], 0.15 )
+		formatString: 0%
+		displayFolder: 5. Late-delivery risk
+		lineageTag: d3d33d86-3b1b-5985-8858-724eb7c8ba7e
+
+	measure 'Flagged Shipments' =
+			VAR Threshold = [Risk Threshold]
+			RETURN
+			    CALCULATE ( [Shipments], KEEPFILTERS ( fct_shipments[Model Period] = "test (2013-2015)" ), KEEPFILTERS ( fct_shipments[late_risk] >= Threshold ) )
+		formatString: #,0
+		displayFolder: 5. Late-delivery risk
+		lineageTag: 41a83e5e-f8e1-54a6-a8dc-dc8e1c624313
+
+	/// Precision: share of flagged shipments that were late.
+	measure 'Flagged Late Rate' =
+			VAR Threshold = [Risk Threshold]
+			RETURN
+			    CALCULATE ( [Late Rate], KEEPFILTERS ( fct_shipments[Model Period] = "test (2013-2015)" ), KEEPFILTERS ( fct_shipments[late_risk] >= Threshold ) )
+		formatString: 0.0%
+		displayFolder: 5. Late-delivery risk
+		lineageTag: bb357ef4-3579-554a-856c-1bd8386a4db3
+
+	/// Recall: share of late shipments that were flagged.
+	measure 'Late Shipments Caught' =
+			VAR Threshold = [Risk Threshold]
+			RETURN
+			    DIVIDE (
+			        CALCULATE ( [Late Shipments], KEEPFILTERS ( fct_shipments[Model Period] = "test (2013-2015)" ), KEEPFILTERS ( fct_shipments[late_risk] >= Threshold ) ),
+			        CALCULATE ( [Late Shipments], KEEPFILTERS ( fct_shipments[Model Period] = "test (2013-2015)" ) )
+			    )
+		formatString: 0.0%
+		displayFolder: 5. Late-delivery risk
+		lineageTag: 6a442e96-be00-51cf-93c5-2026f8f7f963
+
+	measure 'Lift over Base Rate' = DIVIDE ( [Flagged Late Rate], [Test Late Rate] )
+		formatString: 0.0x
+		displayFolder: 5. Late-delivery risk
+		lineageTag: d313a577-c514-50cd-928b-523f1aef2119
+
+	column Column
+		dataType: string
+		isHidden
+		lineageTag: 1c6a7f10-839f-59d9-afa9-c396a653f68f
+		summarizeBy: none
+		sourceColumn: Column
+
+		annotation SummarizationSetBy = Automatic
+
+	partition _Measures = m
+		mode: import
+		source =
+				let
+				    Source = #table(type table [Column = text], {})
+				in
+				    Source
+
+	annotation PBI_ResultType = Table

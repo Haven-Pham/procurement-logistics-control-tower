@@ -1,0 +1,11 @@
+shipment_mode,fulfill_via,shipments,late_rate,median_days_late,p90_days_late
+Air,Direct Drop,3017,0.058,8.0,49.6
+Air,From RDC,1524,0.1398,10.0,36.8
+Air Charter,Direct Drop,17,0.0,,
+Air Charter,From RDC,477,0.109,8.0,29.0
+Not recorded,Direct Drop,14,0.0714,95.0,95.0
+Not recorded,From RDC,212,0.0094,7.5,12.7
+Ocean,Direct Drop,322,0.1863,31.0,91.3
+Ocean,From RDC,5,0.0,,
+Truck,Direct Drop,220,0.0364,6.5,36.4
+Truck,From RDC,1222,0.2365,12.0,42.4

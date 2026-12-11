@@ -1,0 +1,21 @@
+version: 2
+
+models:
+  - name: int_shipments
+    description: >
+      One row per shipment. Header fields, weight and freight come from the first line,
+      where the source records them; values and quantities are summed over all lines.
+    columns:
+      - name: shipment_id
+        tests: [unique, not_null]
+      - name: freight_status
+        description: On a first line freight is either a reported amount, included in the commodity price or invoiced separately.
+        tests:
+          - accepted_values:
+              arguments:
+                values: ["reported", "included_in_commodity", "invoiced_separately"]
+      - name: weight_status
+        tests:
+          - accepted_values:
+              arguments:
+                values: ["reported", "captured_separately"]

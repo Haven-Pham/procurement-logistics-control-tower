@@ -1,0 +1,56 @@
+relationship d3710a6c-cb04-5043-a763-f4112e22094d
+	fromColumn: fct_shipments.country_key
+	toColumn: dim_country.country_key
+
+relationship 4574f667-65ea-55ef-8d77-d728f506bd5a
+	fromColumn: fct_shipments.vendor_key
+	toColumn: dim_vendor.vendor_key
+
+relationship cb2bd22c-d668-54f8-8298-1eeed0c5a419
+	fromColumn: fct_shipments.mode_key
+	toColumn: dim_shipment_mode.mode_key
+
+relationship 21b74e1f-cb45-572d-bf3d-755935df6f49
+	fromColumn: fct_shipments.delivered_date_key
+	toColumn: dim_date.date_key
+
+relationship 3bff9061-8b9f-5416-83e6-9e5f04a5fc8d
+	isActive: false
+	fromColumn: fct_shipments.scheduled_date_key
+	toColumn: dim_date.date_key
+
+relationship 0623cc40-864a-51ed-a12e-949847e323a0
+	fromColumn: fct_shipments.main_product_group
+	toColumn: dim_product_group.'Product Group Code'
+
+relationship bc9ae76a-4f4c-5373-af8f-51ae46517d43
+	fromColumn: fct_shipments.Route
+	toColumn: dim_route.Route
+
+relationship c6459016-c9af-5d4d-b8ef-fc8dbd91bb60
+	fromColumn: fct_shipment_lines.product_key
+	toColumn: dim_product.product_key
+
+relationship b93e150e-d1a5-5d96-b21e-75481b808218
+	fromColumn: fct_shipment_lines.vendor_key
+	toColumn: dim_vendor.vendor_key
+
+relationship 3927e2a0-f73f-5dc1-af4e-4d77513e0196
+	fromColumn: fct_shipment_lines.country_key
+	toColumn: dim_country.country_key
+
+relationship 86c5573c-09ab-5c38-8f83-bf6aa2345cee
+	fromColumn: fct_shipment_lines.mode_key
+	toColumn: dim_shipment_mode.mode_key
+
+relationship 59818c46-521b-57f6-9276-9b86db3c2c6b
+	fromColumn: fct_shipment_lines.delivered_date_key
+	toColumn: dim_date.date_key
+
+relationship 3e650ec3-4f50-5d5e-8612-3702be434f7a
+	fromColumn: fct_shipment_lines.fulfill_via
+	toColumn: dim_route.Route
+
+relationship e1ca0f70-96a7-5205-919f-74db4cb1b318
+	fromColumn: dim_product.product_group
+	toColumn: dim_product_group.'Product Group Code'

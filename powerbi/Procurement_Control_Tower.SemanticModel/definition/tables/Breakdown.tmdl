@@ -1,0 +1,53 @@
+/// Field parameter: lets a chart switch its axis between dimensions.
+table Breakdown
+	lineageTag: 3d8ead5e-5deb-543e-9d07-5b7bc4bdc4db
+
+	column Breakdown
+		lineageTag: 5fe55b99-4614-56ad-a173-9a03a556d697
+		summarizeBy: none
+		sourceColumn: [Value1]
+		sortByColumn: 'Breakdown Order'
+
+		relatedColumnDetails
+			groupByColumn: 'Breakdown Fields'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Breakdown Fields'
+		isHidden
+		lineageTag: c8e55995-35ba-5292-82af-50eb8ea17d0f
+		summarizeBy: none
+		sourceColumn: [Value2]
+		sortByColumn: 'Breakdown Order'
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 3,
+				  "kind": 2
+				}
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Breakdown Order'
+		isHidden
+		formatString: 0
+		lineageTag: 3a01dfd0-d99d-5235-80e7-b6a84b008580
+		summarizeBy: sum
+		sourceColumn: [Value3]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Breakdown = calculated
+		mode: import
+		source =
+				{
+				    ("Country", NAMEOF('dim_country'[Country]), 0),
+				    ("Region", NAMEOF('dim_country'[Region]), 1),
+				    ("Vendor", NAMEOF('dim_vendor'[Vendor]), 2),
+				    ("Shipment Mode", NAMEOF('dim_shipment_mode'[Shipment Mode]), 3),
+				    ("Product Group", NAMEOF('dim_product_group'[Product Group]), 4),
+				    ("Route", NAMEOF('dim_route'[Route]), 5),
+				    ("Incoterm", NAMEOF('fct_shipments'[Incoterm]), 6)
+				}
+
+	annotation PBI_Id = 40c4287226fa5b9a88bc5720466b946d

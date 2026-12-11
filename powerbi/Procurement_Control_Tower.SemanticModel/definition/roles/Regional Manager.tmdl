@@ -1,0 +1,7 @@
+/// Dynamic RLS: each signed-in user sees only the regions mapped to them in Security Region Access.
+role 'Regional Manager'
+	modelPermission: read
+
+	tablePermission dim_country = [Region] IN CALCULATETABLE ( VALUES ( 'Security Region Access'[Region] ), 'Security Region Access'[User Email] = USERPRINCIPALNAME () )
+
+	annotation PBI_Id = 967448f9715f5021bb1303fca183f198

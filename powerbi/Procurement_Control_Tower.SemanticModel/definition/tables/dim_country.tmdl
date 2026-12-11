@@ -1,0 +1,55 @@
+table dim_country
+	lineageTag: 9fd14547-3bee-52b7-ae98-3d0bd16d5488
+
+	column country_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 4e2919c8-0882-5f50-9197-00e97cf8e73d
+		summarizeBy: none
+		sourceColumn: country_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'country (source)'
+		dataType: string
+		isHidden
+		lineageTag: 79b48f3c-49ce-5c28-8d30-c715ad836f73
+		summarizeBy: none
+		sourceColumn: country
+
+		annotation SummarizationSetBy = Automatic
+
+	column Country
+		dataType: string
+		lineageTag: c2213eec-1cf8-54a0-a5f2-aa9af6211498
+		summarizeBy: none
+		sourceColumn: country_display
+
+		annotation SummarizationSetBy = Automatic
+
+	column ISO3
+		dataType: string
+		lineageTag: eef76564-709c-52b9-b51c-5fca881fc74d
+		summarizeBy: none
+		sourceColumn: iso3
+
+		annotation SummarizationSetBy = Automatic
+
+	column Region
+		dataType: string
+		lineageTag: 81dbdab0-bc0e-57c4-8f78-02bb94c2a398
+		summarizeBy: none
+		sourceColumn: region
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_country = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents(DataFolder & "\dim_country.parquet"))
+				in
+				    Source
+
+	annotation PBI_ResultType = Table

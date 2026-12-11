@@ -1,0 +1,22 @@
+/// What-if parameter: share of candidate air shipments moved to surface.
+table 'Air Shift'
+	lineageTag: 49eaf195-14e2-59ab-a30b-6e076b4546fa
+
+	column 'Air Shift Share'
+		dataType: double
+		formatString: 0%
+		lineageTag: 067a413f-9e81-5238-a5a9-b8f253eb16ae
+		summarizeBy: none
+		sourceColumn: Air Shift Share
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Air Shift' = m
+		mode: import
+		source =
+				let
+				    Source = #table(type table [#"Air Shift Share" = number], List.Transform(List.Transform({0..20}, each _ / 20), each {_}))
+				in
+				    Source
+
+	annotation PBI_ResultType = Table

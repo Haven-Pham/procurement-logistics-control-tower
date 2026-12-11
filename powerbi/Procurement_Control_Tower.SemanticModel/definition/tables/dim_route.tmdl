@@ -1,0 +1,35 @@
+/// Fulfilment route, shared by both fact tables.
+table dim_route
+	lineageTag: 899e8e3e-6954-52fb-a267-45b4e238f26c
+
+	column Route
+		dataType: string
+		lineageTag: 8b7bac91-57dd-5de4-8abc-0f191df9cfd9
+		summarizeBy: none
+		sourceColumn: Route
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Route Description'
+		dataType: string
+		lineageTag: 9fac729b-7500-50b4-9cf4-e7736af550ab
+		summarizeBy: none
+		sourceColumn: Route Description
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_route = m
+		mode: import
+		source =
+				let
+				    Source = #table(
+				        type table [Route = text, #"Route Description" = text],
+				        {
+				            {"Direct Drop", "Vendor ships straight to the destination country"},
+				            {"From RDC", "Shipped from a regional distribution centre"}
+				        }
+				    )
+				in
+				    Source
+
+	annotation PBI_ResultType = Table

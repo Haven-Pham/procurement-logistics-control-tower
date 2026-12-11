@@ -1,0 +1,7 @@
+/// Static RLS example: one region.
+role 'Sub-Saharan Africa Only'
+	modelPermission: read
+
+	tablePermission dim_country = [Region] = "Sub-Saharan Africa"
+
+	annotation PBI_Id = 1df88f5c564c51a0a769d21c23c3dd79

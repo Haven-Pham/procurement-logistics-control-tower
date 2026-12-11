@@ -1,0 +1,49 @@
+table dim_product_group
+	lineageTag: 89a05704-ea30-5d70-977c-3cfe176d0591
+
+	column product_group_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: b129838b-1d0d-589f-b569-03418aa49351
+		summarizeBy: none
+		sourceColumn: product_group_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Product Group Code'
+		dataType: string
+		lineageTag: 50d93904-3a0e-5f07-93fb-ccf12de4ec33
+		summarizeBy: none
+		sourceColumn: product_group
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Product Group'
+		dataType: string
+		lineageTag: b76ef640-fb34-55ef-b95d-5a0a0ffc4149
+		summarizeBy: none
+		sourceColumn: product_group_name
+		sortByColumn: sort_order
+
+		annotation SummarizationSetBy = Automatic
+
+	column sort_order
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 02f9e2cc-fe14-5f8c-9b2e-8d9e757f6885
+		summarizeBy: none
+		sourceColumn: sort_order
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_product_group = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents(DataFolder & "\dim_product_group.parquet"))
+				in
+				    Source
+
+	annotation PBI_ResultType = Table

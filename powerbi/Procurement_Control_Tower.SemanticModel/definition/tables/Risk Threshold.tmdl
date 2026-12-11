@@ -1,0 +1,22 @@
+/// What-if parameter: late-risk score at or above which a shipment is flagged.
+table 'Risk Threshold'
+	lineageTag: 5cf2c3b7-b2d1-5cad-a1b7-c7da45e99e5e
+
+	column 'Risk Threshold'
+		dataType: double
+		formatString: 0%
+		lineageTag: 1ef3e35b-4d10-5554-a053-450e76b56070
+		summarizeBy: none
+		sourceColumn: Risk Threshold
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Risk Threshold' = m
+		mode: import
+		source =
+				let
+				    Source = #table(type table [#"Risk Threshold" = number], List.Transform(List.Transform({1..12}, each _ / 20), each {_}))
+				in
+				    Source
+
+	annotation PBI_ResultType = Table

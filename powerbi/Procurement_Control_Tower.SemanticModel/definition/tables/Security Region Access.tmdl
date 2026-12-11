@@ -1,0 +1,42 @@
+/// Demo mapping of report users to the regions they may see (row-level security).
+table 'Security Region Access'
+	lineageTag: a2366c1f-e672-5fb6-8846-772ad7d7d7e2
+	isHidden
+
+	column 'User Email'
+		dataType: string
+		isHidden
+		lineageTag: 44a17819-4227-5dc3-92c4-979c7e1f5a98
+		summarizeBy: none
+		sourceColumn: User Email
+
+		annotation SummarizationSetBy = Automatic
+
+	column Region
+		dataType: string
+		isHidden
+		lineageTag: 1fadca41-6682-57a4-8f0e-de58e90b1409
+		summarizeBy: none
+		sourceColumn: Region
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Security Region Access' = m
+		mode: import
+		source =
+				let
+				    Source = #table(
+				        type table [#"User Email" = text, Region = text],
+				        {
+				            {"africa.manager@example.com", "Sub-Saharan Africa"},
+				            {"americas.manager@example.com", "Latin America & Caribbean"},
+				            {"asia.manager@example.com", "South Asia"},
+				            {"asia.manager@example.com", "East Asia & Pacific"},
+				            {"asia.manager@example.com", "Europe & Central Asia"},
+				            {"asia.manager@example.com", "Middle East & North Africa"}
+				        }
+				    )
+				in
+				    Source
+
+	annotation PBI_ResultType = Table

@@ -1,0 +1,49 @@
+table dim_shipment_mode
+	lineageTag: 37166a5d-0d58-54fe-8e5a-cd36f76f6060
+
+	column mode_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: e64ec0bc-a0fa-54ac-96b6-d1d8f74d1979
+		summarizeBy: none
+		sourceColumn: mode_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Shipment Mode'
+		dataType: string
+		lineageTag: 74c1a8b9-d7aa-506a-b13a-b2e902c54d17
+		summarizeBy: none
+		sourceColumn: shipment_mode
+		sortByColumn: sort_order
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Mode Group'
+		dataType: string
+		lineageTag: 5d052655-cd1e-5dd3-b0da-1794c048a29d
+		summarizeBy: none
+		sourceColumn: mode_group
+
+		annotation SummarizationSetBy = Automatic
+
+	column sort_order
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 59e61a76-72ce-5a94-a214-9cc98fc3c171
+		summarizeBy: none
+		sourceColumn: sort_order
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_shipment_mode = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents(DataFolder & "\dim_shipment_mode.parquet"))
+				in
+				    Source
+
+	annotation PBI_ResultType = Table

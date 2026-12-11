@@ -1,0 +1,48 @@
+version: 2
+
+models:
+  - name: stg_shipment_lines
+    description: >
+      One row per line item of the USAID SCMS delivery history (10,324 rows), typed and
+      renamed. Weight and freight are recorded once per shipment on its first line; the
+      other lines point to it with a "See DN-# (ID#:#)" note, kept in freight_reference_line_id.
+    columns:
+      - name: line_id
+        tests: [unique, not_null]
+      - name: shipment_id
+        tests: [not_null]
+      - name: country
+        tests:
+          - not_null
+          - relationships: {arguments: {to: ref('country_region'), field: country}}
+      - name: shipment_mode
+        tests:
+          - relationships: {arguments: {to: ref('shipment_mode'), field: shipment_mode}}
+      - name: fulfill_via
+        tests:
+          - accepted_values:
+              arguments:
+                values: ["Direct Drop", "From RDC"]
+      - name: product_group
+        tests:
+          - relationships: {arguments: {to: ref('product_group'), field: product_group}}
+      - name: scheduled_delivery_date
+        tests: [not_null]
+      - name: delivered_date
+        tests: [not_null]
+      - name: line_value_usd
+        tests: [not_null]
+      - name: weight_status
+        tests:
+          - accepted_values:
+              arguments:
+                values: ["reported", "on_first_line", "captured_separately"]
+      - name: freight_status
+        tests:
+          - accepted_values:
+              arguments:
+                values: ["reported", "on_first_line", "included_in_commodity", "invoiced_separately"]
+      - name: freight_reference_line_id
+        description: For a non-first line, the first line of the same shipment that carries the freight.
+        tests:
+          - relationships: {arguments: {to: ref('stg_shipment_lines'), field: line_id}}

@@ -1,0 +1,5 @@
+candidate,valid_auc,valid_average_precision,valid_late_rate,chosen
+lane late rate rule (no model),0.6747,0.1514,0.069,False
+all features,0.6733,0.1567,0.069,False
+"all features, regularised",0.6819,0.1676,0.069,True
+lane late rate + shipment features,0.691,0.1579,0.069,False

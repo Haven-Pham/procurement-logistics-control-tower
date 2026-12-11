@@ -1,0 +1,27 @@
+# The source data is licensed CC BY-ND 4.0: neither the raw file nor any cleaned
+# or row-level derivative is committed. Only aggregated results are.
+data/raw/
+data/marts/
+data/*.duckdb
+data/*.duckdb.wal
+
+# dbt
+target/
+dbt_packages/
+logs/
+.user.yml
+
+# Python
+__pycache__/
+.pytest_cache/
+.venv/
+*.pyc
+
+# Power BI: local settings, cached data and files that would carry row-level data
+powerbi/**/.pbi/localSettings.json
+powerbi/**/.pbi/cache.abf
+*.pbix
+
+# OS
+.DS_Store
+Thumbs.db

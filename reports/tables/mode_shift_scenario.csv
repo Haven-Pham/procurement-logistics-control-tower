@@ -1,0 +1,4 @@
+candidate_air_shipments,candidate_air_freight_usd,years,air_shipments_moved_share,shipments_moved,weight_moved_kg,freight_saving_usd,saving_per_year_usd,saving_pct_of_air_freight,extra_late_shipments,saving_per_extra_late_shipment_usd
+2389,27080685.75,10,0.1,239,1608014.0,3946614.023,394661.4023,0.1457,25.3561,155647.5641
+2389,27080685.75,10,0.25,597,3437539.0,6004375.1739,600437.5174,0.2217,56.8453,105626.6689
+2389,27080685.75,10,0.5,1194,4500540.0,6923270.4914,692327.0491,0.2557,136.1336,50856.4274

@@ -1,0 +1,10 @@
+country,shipments_moved,weight_moved_kg,freight_saving_usd,extra_late_shipments,surface_mode
+Rwanda,112,438594.0,1537646.1259,22.0066,Truck
+Haiti,85,303812.0,1196899.0028,-6.6667,Ocean
+Tanzania,108,553624.0,964211.1474,21.537,Truck
+Uganda,84,528814.0,739742.356,9.5191,Truck
+Zambia,77,1137391.0,580868.8366,8.5883,Truck
+Kenya,57,140158.0,461622.3447,-10.3636,Truck
+Zimbabwe,57,160647.0,432350.3816,8.4848,Truck
+Mozambique,10,80828.0,55239.6954,2.837,Truck
+Côte d'Ivoire,7,93671.0,35795.2835,0.9027,Truck

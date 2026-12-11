@@ -1,0 +1,77 @@
+table dim_vendor
+	lineageTag: f9c010bf-424a-540f-8aa8-9bb0a34dcc3d
+
+	column vendor_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: b3bedd63-2dd0-5363-bd68-2ee9e7a618db
+		summarizeBy: none
+		sourceColumn: vendor_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column vendor_name
+		dataType: string
+		isHidden
+		lineageTag: b14ec316-4811-5519-8603-c010fdfe04fb
+		summarizeBy: none
+		sourceColumn: vendor_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Is RDC'
+		dataType: boolean
+		lineageTag: 7cd88607-1041-5248-ade4-52ecd0c0b026
+		summarizeBy: none
+		sourceColumn: is_rdc
+
+		annotation SummarizationSetBy = Automatic
+
+	column Vendor
+		dataType: string
+		lineageTag: 885a4675-ed8a-5ae3-879c-a5ae18c766b1
+		summarizeBy: none
+		sourceColumn: vendor_label
+
+		annotation SummarizationSetBy = Automatic
+
+	column line_count
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: e426d57b-1c53-5e98-a015-08683869c453
+		summarizeBy: none
+		sourceColumn: line_count
+
+		annotation SummarizationSetBy = Automatic
+
+	column first_delivery_year
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 75ddafaa-4d42-5736-a26c-f854638a8bb3
+		summarizeBy: none
+		sourceColumn: first_delivery_year
+
+		annotation SummarizationSetBy = Automatic
+
+	column last_delivery_year
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 7b2e2fe8-1dc7-5a23-9f65-3c1a88a76c69
+		summarizeBy: none
+		sourceColumn: last_delivery_year
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_vendor = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents(DataFolder & "\dim_vendor.parquet"))
+				in
+				    Source
+
+	annotation PBI_ResultType = Table

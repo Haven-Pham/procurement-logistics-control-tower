@@ -1,0 +1,6 @@
+shipment_mode,mode_group,sort_order
+Air,Air,1
+Air Charter,Air,2
+Truck,Surface,3
+Ocean,Surface,4
+Not recorded,Not recorded,5

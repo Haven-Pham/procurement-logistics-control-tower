@@ -1,0 +1,5 @@
+/// Folder holding the parquet files from scripts/export_marts.py. Set it with scripts/set_powerbi_data_folder.py, then Refresh.
+expression DataFolder = "C:\path\to\procurement-logistics-control-tower\data\marts" meta [IsParameterQuery = true, Type = "Text", IsParameterQueryRequired = true]
+	lineageTag: 865a03ed-5f3d-5571-9ff5-13c85fa30561
+
+	annotation PBI_ResultType = Text

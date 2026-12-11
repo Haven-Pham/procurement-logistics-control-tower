@@ -1,0 +1,49 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  pipeline:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install
+        run: pip install -r requirements.txt
+
+      - name: Unit tests and Power BI project checks
+        run: pytest tests_py -q
+
+      - name: Download source data (verified by SHA-256)
+        run: python scripts/download_data.py
+
+      - name: dbt build (models, seeds, 61 data tests)
+        run: dbt build --profiles-dir .
+
+      - name: Run analyses
+        run: |
+          dbt compile --profiles-dir . --select "path:analyses"
+          python scripts/run_analyses.py
+
+      - name: Check the published analysis tables reproduce
+        run: git diff --exit-code -- reports/tables/0*.csv reports/tables/1*.csv
+
+      - name: Train models, export marts, draw figures, build workbook
+        run: |
+          python scripts/train_models.py
+          python scripts/export_marts.py
+          python scripts/make_figures.py
+          python scripts/build_excel.py
+
+      - name: Model results (informational; LightGBM can differ slightly across platforms)
+        run: git diff --stat -- reports/tables/model_*.csv reports/tables/mode_shift_*.csv || true
