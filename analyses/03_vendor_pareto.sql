@@ -15,7 +15,7 @@ ranked as (
     select
         *,
         value_usd / sum(value_usd) over ()                                 as value_share,
-        row_number() over (order by value_usd desc)                        as spend_rank
+        row_number() over (order by value_usd desc, vendor_label)                        as spend_rank
     from v
 )
 select

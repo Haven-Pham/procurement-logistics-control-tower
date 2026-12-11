@@ -21,6 +21,7 @@ def main() -> None:
     if not paths:
         raise SystemExit("no compiled analyses: run dbt compile first")
     connection = duckdb.connect(str(ROOT / "data" / "warehouse.duckdb"), read_only=True)
+    connection.execute("set threads = 1")  # same summation order on every machine
     for path in paths:
         frame = connection.execute(path.read_text(encoding="utf-8")).df()
         numeric = frame.select_dtypes("number").columns

@@ -9,4 +9,4 @@ select
 from {{ ref('fct_shipment_lines') }} as f
 inner join {{ ref('dim_product') }} as p using (product_key)
 group by all
-order by value_usd desc
+order by value_usd desc, fulfill_via, product_group

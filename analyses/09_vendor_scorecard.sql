@@ -15,4 +15,4 @@ inner join {{ ref('dim_vendor') }} as v using (vendor_key)
 where not v.is_rdc
 group by all
 having count(*) >= 30
-order by value_usd desc
+order by value_usd desc, vendor_label

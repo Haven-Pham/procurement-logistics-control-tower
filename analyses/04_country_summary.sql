@@ -12,4 +12,4 @@ select
 from {{ ref('fct_shipments') }} as f
 inner join {{ ref('dim_country') }} as c using (country_key)
 group by all
-order by value_usd desc
+order by value_usd desc, country

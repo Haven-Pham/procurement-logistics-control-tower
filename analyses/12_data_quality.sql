@@ -18,4 +18,4 @@ from {{ ref('fct_shipment_lines') }} group by all
 union all
 select 'scheduled dates (shipment)', case when scheduled_delivery_date <> earliest_scheduled_date then 'two dates, later kept' else 'one date' end, count(*)
 from {{ ref('int_shipments') }} group by all
-order by field, rows desc
+order by field, rows desc, status

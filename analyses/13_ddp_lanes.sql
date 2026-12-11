@@ -14,4 +14,4 @@ inner join {{ ref('dim_country') }} as c using (country_key)
 inner join {{ ref('dim_vendor') }} as v using (vendor_key)
 where f.inco_term = 'DDP'
 group by all
-order by shipments desc
+order by shipments desc, country, shipment_mode, vendor_label

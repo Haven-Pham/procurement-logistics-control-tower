@@ -26,4 +26,4 @@ select
 from lanes as a
 inner join lanes as s on s.country = a.country and s.mode_group = 'Surface'
 where a.mode_group = 'Air' and a.shipments >= 10 and s.shipments >= 10
-order by a.weight_kg desc
+order by a.weight_kg desc, a.country

@@ -22,9 +22,12 @@ with base as (
     inner join {{ ref('dim_shipment_mode') }} as m using (mode_key)
     where f.fulfill_via = 'Direct Drop'
 )
+select * exclude (stratum_order)
+from (
 {% for keys in stratifications %}
 {% if not loop.first %}union all{% endif %}
 select
+    {{ loop.index }}                                                       as stratum_order,
     '{{ keys | join(" x ") }}'                                             as held_equal,
     sum(n1 * n0 / n * (x1 / n1 - x0 / n0)) / sum(n1 * n0 / n)              as late_rate_difference,
     count(*)                                                               as strata,
@@ -44,3 +47,5 @@ from (
     having sum(is_ddp) > 0 and sum(1 - is_ddp) > 0
 )
 {% endfor %}
+)
+order by stratum_order
